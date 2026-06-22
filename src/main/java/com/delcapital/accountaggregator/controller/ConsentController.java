@@ -3,6 +3,7 @@ package com.delcapital.accountaggregator.controller;
 import com.delcapital.accountaggregator.dto.ConsentRequest;
 import com.delcapital.accountaggregator.dto.ConsentStatusRequest;
 import com.delcapital.accountaggregator.entity.Consent;
+import com.delcapital.accountaggregator.entity.FinancialData;
 import com.delcapital.accountaggregator.service.ConsentService;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,5 +38,12 @@ public class ConsentController {
             @RequestBody ConsentStatusRequest request) {
 
         return consentService.updateConsentStatus(request);
+    }
+
+    @PostMapping("/data/fetch/{consentId}")
+    public FinancialData fetchFinancialData(
+            @PathVariable Long consentId) {
+
+        return consentService.fetchFinancialData(consentId);
     }
 }
